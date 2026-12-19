@@ -152,7 +152,7 @@
 		<key>commandBarShortcut</key>
 		<string>option:49</string>
 		<key>commandBarShortcutEnabled</key>
-		<false/>
+		<true/>
 		<key>ddcVolumeMaximum</key>
 		<integer>100</integer>
 		<key>ddcVolumeMinimum</key>
@@ -1443,7 +1443,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"kind":"none","text":"","size":0.3,"color":"white","anchor":"bottomTrailing","opacity":0.4,"rotation":0}</string>
+		<string>{"kind":"none","color":"white","size":0.3,"anchor":"bottomTrailing","text":"","opacity":0.4,"rotation":0}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
@@ -1601,7 +1601,7 @@
 		<key>wallpaperApplyAllDisplays</key>
 		<true/>
 		<key>wallpaperFilter</key>
-		<string>all</string>
+		<string>own</string>
 		<key>whatsAppDownloadsAutomaticEnabled</key>
 		<false/>
 		<key>whatsAppDownloadsCategories</key>
