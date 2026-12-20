@@ -1,37 +1,44 @@
 # dotfiles
 
-My configs for Neovim, tmux and marimo.
+My personal macOS dotfiles, managed with GNU Stow.
 
-## Setup on a new machine
+## Setup
 
 ```bash
 brew install stow
-git clone <this repo> ~/dotfiles
+git clone <this-repo> ~/dotfiles
 cd ~/dotfiles
-stow nvim tmux marimo
+stow aliases ghostty karabiner marimo nvim opencode tmux vorssaint
 ```
 
-Stow creates symlinks from `~/.config/nvim`, `~/.config/tmux` and `~/.config/marimo` to the folders in this repo. Editing a file in `~/.config` changes it here too.
+Stow symlinks config files into `~/.config` (or `~` where needed). If a file already exists, move it out of the way first.
 
-If stow complains that a file already exists, move the old config out of the way first, e.g. `mv ~/.config/nvim ~/.config/nvim.bak`.
+To remove a package: `stow -D nvim`
 
-To remove one config, run `stow -D nvim` (or `tmux`, `marimo`).
+## macOS / Linux
 
-## nvim
+Most configs work on both (`aliases`, `ghostty`, `marimo`, `nvim`, `opencode`, `tmux`). `karabiner` and `vorssaint` are macOS-only, so on Linux just skip them when stowing.
 
-LazyVim with mostly default settings. The extras I use are listed in `lazyvim.json`: Python, SQL, YAML, Docker, testing, debugging and a few more. Python uses pyrefly and ruff.
+## Packages
 
-Plugins install on their own the first time you open nvim.
+- `aliases` - small shell aliases (`fcd`, `loc`, `nv`).
+- `ghostty` - Ghostty terminal config (FiraCode Nerd Font, padding/opacity tweaks).
+- `karabiner` - Karabiner-Elements config (left Command + `hjkl` as arrow keys).
+- `marimo` - global marimo config, vim mode, custom shortcuts, ruff formatting on save.
+- `nvim` - LazyVim-based Neovim setup (Python/SQL/YAML/Docker extras, pyrefly + ruff).
+- `opencode` - OpenCode config.
+- `tmux` - tmux config with mouse support, vi copy mode, system clipboard, true color, and TPM plugins.
+- `vorssaint` - Vorssaint app settings.
 
-## tmux
+## Aliases
 
-A small config:
+After stowing `aliases`, add this to `~/.zshrc` or `~/.bashrc`:
 
-- mouse support
-- windows and panes are numbered from 1
-- vi keys in copy mode: `v` to select, `y` to copy
-- copying goes to the system clipboard
-- true color
+```bash
+if [ -f "$HOME/.aliases" ]; then
+  source "$HOME/.aliases"
+fi
+```
 
 ## marimo
 
@@ -64,7 +71,9 @@ mkdir -p ~/.config/ruff
 ln -sfn ~/.config/marimo/ruff.toml ~/.config/ruff/ruff.toml
 ```
 
-## Good to know
+## Notes
 
-- Changing settings in the marimo UI writes them straight to `marimo.toml`, so check `git diff` afterwards.
-- Notebook outputs (`__marimo__/`), logs and caches are not committed, because they can contain data.
+- `Brewfile` contains my Homebrew packages/casks.
+- `vimium-options.json` is a saved Vimium config (import manually in the browser extension).
+- Marimo UI changes write directly to `marimo.toml`, so check `git diff` after tweaking settings there.
+- Marimo outputs, logs, and caches are ignored; tmux plugins are managed by TPM and not tracked.
