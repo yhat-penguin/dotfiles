@@ -45,6 +45,13 @@ return {
         end,
         desc = "Find Files (Root Dir)",
       },
+      {
+        "<leader>k",
+        function()
+          Snacks.picker.keymaps()
+        end,
+        desc = "Keymaps",
+      },
     },
   },
 }
