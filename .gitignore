@@ -21,3 +21,6 @@ opencode/.config/opencode/service.json
 
 # karabiner backups
 karabiner/.config/karabiner/automatic_backups/
+
+# zennotes workspaces
+zennotes/.config/zennotes/workspaces.toml
