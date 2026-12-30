@@ -75,9 +75,9 @@ pdf_export_font_size = 0  # PDF text size in px (8-32); 0 uses the editor font s
 theme_family = "catppuccin"  # apple | sage | gruvbox | catppuccin | github | solarized | one | nord | tokyo-night | kanagawa | black-metal | custom
 theme_mode = "auto"  # light | dark | auto
 theme_id = "catppuccin-mocha"  # resolved theme id; normally set automatically from family + mode
-interface = "default"  # default | minimal: minimal gives the bars around the page back to the page
+interface = "minimal"  # default | minimal: minimal gives the bars around the page back to the page
 dark_sidebar = true  # tint the sidebar darker than the canvas
-show_window_title_bar = false  # show the main window title bar and window controls
+show_window_title_bar = true  # show the main window title bar and window controls
 show_status_bar = false  # show the bar along the bottom; while hidden it still appears when Cloud needs you
 show_sidebar_chevrons = true  # show disclosure arrows in the sidebar
 content_align = "center"  # center | left
@@ -94,7 +94,7 @@ indent_sections = false  # indent each heading and everything under it by its le
 section_indent_width = 3  # spaces each indent_sections level moves in, from 1 through 8
 
 [view]
-atlas_enabled = true  # the Atlas map view of the vault (sidebar row, command, Space g); on by default
+atlas_enabled = false  # the Atlas map view of the vault (sidebar row, command, Space g); on by default
 one_line_enabled = false  # One line a day, a journal of single lines (sidebar row, command, Space j); off by default
 workflows_enabled = false  # opt in to the Workflows view, its sidebar row, command, and leader shortcut (off by default)
 workflow_event_triggers = true  # let active workflows with "trigger: on <event>" run on this device when you save, create, move or tag a note (on by default; needs workflows_enabled)
